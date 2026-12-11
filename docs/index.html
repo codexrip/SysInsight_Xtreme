@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysInsight Xtreme</title>
+<style>:root{--bg:#0d0f16;--tx:#e8ebf5;--mu:#8a92a8;--ac:#6c8cff;--p:#151823;--bd:#262b3d}
+@media(prefers-color-scheme:light){:root{--bg:#fafbff;--tx:#161a28;--mu:#5b6377;--ac:#3355d6;--p:#fff;--bd:#d9deec}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 16px}
+h1{margin:0 0 4px}h2{margin-top:36px}.mu{color:var(--mu)}a{color:var(--ac)}
+pre{background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow:auto}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600}</style></head><body><main>
+<h1>SysInsight Xtreme</h1><p class="mu">Hardware sensors, health checks and stability testing for Linux. Local-only, no telemetry. Free software (GPL-3.0-or-later).</p>
+<p><a class="btn" href="https://github.com/codexrip/SysInsight_Xtreme/releases/latest">Download the latest .deb</a></p>
+<p class="mu"><strong>Early beta.</strong> Developed on a Dell Precision M6800 and tested in an Ubuntu 24.04 sandbox. Debian/Ubuntu-family distros (Zorin, Mint, Pop!_OS) are the target. Expect rough edges and please report them.</p>
+<h2>Install</h2>
+<pre>sha256sum -c SHA256SUMS          # check the download (files must be in the same folder)
+sudo apt install ./sysinsight_*_all.deb
+sysinsight</pre>
+<h2>What it does</h2>
+<p>Live sensor table with min/max/average and CSV recording, plain-language "why is it slow" findings, battery and drive health, a heat test with a cooling score, a native benchmark with a stability test that detects calculation errors, and a read-only security audit.</p>
+<h2>Your data stays yours</h2>
+<p>No accounts, no telemetry, no upload code. History is stored in <code>~/.local/share/sysinsight</code>. Internet checks and network scans are off unless you turn them on. Root-only readings use a small read-only helper that asks for your password. Read the <a href="https://github.com/codexrip/SysInsight_Xtreme/blob/main/PRIVACY.md">privacy notes</a> and <a href="https://github.com/codexrip/SysInsight_Xtreme/blob/main/SECURITY.md">security model</a>; the code is open for anyone to check.</p>
+<h2>Limits</h2>
+<p>Linux only. Graphical desktop needed for the app (command-line modes work headless). Sensor coverage depends on what your hardware exposes to Linux. No warranty: stress tests push hardware hard.</p>
+<p class="mu"><a href="https://github.com/codexrip/SysInsight_Xtreme">Source code</a> · <a href="https://github.com/codexrip/SysInsight_Xtreme/issues">Report a problem</a></p>
+</main></body></html>

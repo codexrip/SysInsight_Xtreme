@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.codexrip.SysInsightXtreme</id>
+  <name>SysInsight Extreme</name>
+  <summary>Hardware sensors, health scoring, stress and benchmark tests for Linux</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <url type="homepage">https://github.com/codexrip/SysInsight_Xtreme</url>
+  <url type="bugtracker">https://github.com/codexrip/SysInsight_Xtreme/issues</url>
+  <launchable type="desktop-id">sysinsight.desktop</launchable>
+  <description>
+    <p>SysInsight Extreme shows what is inside your computer and how healthy it is: live sensors, graded health with explanations, a stress lab, a native benchmark and a read-only security audit.</p>
+    <p>It works offline, collects no telemetry, and keeps all history in a local database in your home folder. Privileged reads go through a small read-only helper that asks for your password once.</p>
+  </description>
+  <categories><category>System</category><category>Monitor</category></categories>
+  <provides><binary>sysinsight</binary></provides>
+  <content_rating type="oars-1.1"/>
+  <releases><release version="0.3.0" date="2026-12-11"/></releases>
+</component>

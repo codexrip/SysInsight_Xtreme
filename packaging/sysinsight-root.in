@@ -1,0 +1,46 @@
+#!/usr/bin/python3
+# Advanced opt-in only: `sysinsight --root`. Runs the whole app as root via polkit. The default GUI never does this.
+import glob
+import os
+import pwd
+import sys
+import tempfile
+
+if os.geteuid() != 0:
+    sys.stderr.write("sysinsight-root must run as root via pkexec.\n")
+    sys.exit(1)
+
+uid_str = os.environ.get("PKEXEC_UID") or ""
+pw = None
+if uid_str.isdigit() and int(uid_str) > 0:
+    try:
+        pw = pwd.getpwuid(int(uid_str))
+    except KeyError:
+        pw = None
+
+if pw is not None:
+    os.environ["SYSINSIGHT_USER"] = pw.pw_name
+    os.environ["SYSINSIGHT_UID"] = str(pw.pw_uid)
+    os.environ["SYSINSIGHT_GID"] = str(pw.pw_gid)
+    os.environ["SYSINSIGHT_USER_HOME"] = pw.pw_dir
+    os.environ["SYSINSIGHT_XDG_DATA_HOME"] = os.path.join(pw.pw_dir, ".local", "share")
+    rt_dir = f"/run/user/{pw.pw_uid}"
+    os.environ["SYSINSIGHT_RUNTIME_DIR"] = rt_dir
+    if glob.glob(os.path.join(rt_dir, "wayland-*")):
+        os.environ.setdefault("SYSINSIGHT_SESSION_TYPE", "wayland")
+    elif os.environ.get("DISPLAY"):
+        os.environ.setdefault("SYSINSIGHT_SESSION_TYPE", "x11")
+    if os.environ.get("DISPLAY") and not os.environ.get("XAUTHORITY"):
+        for xa in (*sorted(glob.glob(os.path.join(rt_dir, ".mutter-Xwaylandauth.*"))),
+                   os.path.join(rt_dir, "gdm", "Xauthority"), os.path.join(pw.pw_dir, ".Xauthority")):
+            if os.path.exists(xa):
+                os.environ["XAUTHORITY"] = xa
+                break
+
+os.environ["SYSINSIGHT_ELEVATED"] = "1"
+os.environ.setdefault("NO_AT_BRIDGE", "1")
+try:
+    os.environ["XDG_RUNTIME_DIR"] = tempfile.mkdtemp(prefix="sysinsight-rt-")   # fresh, 0700, race-free
+except Exception:
+    pass
+os.execv(sys.executable, [sys.executable, "@LIBDIR@/main.py", "--elevated", *sys.argv[1:]])

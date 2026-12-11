@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SysInsight Extreme
+GenericName=System Diagnostics & Hardware Monitor
+Comment=Hardware sensors, health scoring, stress and benchmark tests, security audit
+Exec=sysinsight
+Icon=sysinsight
+Terminal=false
+Categories=System;Monitor;
+Keywords=hardware;diagnostics;sensors;cpu;gpu;smart;battery;network;benchmark;stress;
+StartupNotify=true

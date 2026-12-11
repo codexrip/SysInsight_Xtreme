@@ -1,0 +1,48 @@
+.TH SYSINSIGHT 1 "December 2026" "SysInsight Extreme" "User Commands"
+.SH NAME
+sysinsight \- hardware monitoring, health scoring, stress and benchmark tool
+.SH SYNOPSIS
+.B sysinsight
+[\fIOPTION\fR]
+.SH DESCRIPTION
+Without options, opens the graphical interface. The interface runs as the invoking user; only a small
+read-only helper is started with administrator rights (through polkit) when the user clicks "Unlock Root Telemetry".
+.SH OPTIONS
+.TP
+.B \-\-version
+Print the version.
+.TP
+.B \-\-health
+Evaluate health and performance; print JSON.
+.TP
+.B \-\-security
+Run the firewall and security audit; print JSON.
+.TP
+.B \-\-diagnostics
+Run diagnostics synthesis; print JSON.
+.TP
+.B \-\-report [FILE]
+Write an HTML report. With \fB\-\-customer\fR sensitive fields are masked.
+.TP
+.B \-\-native\-bench [quick|full]
+Run the native CPU and memory benchmark; JSON on stdout, progress on stderr.
+.TP
+.B \-\-native\-stability SECONDS
+Run a verifying stability test. Exit status 0 = no errors, 2 = errors found, 3 = stopped by the safety limit.
+.TP
+.B \-\-tracker
+Run the background usage and telemetry logger (stores data only in the user's home directory).
+.TP
+.B \-\-root
+Advanced: run everything as root from the installed copy.
+.SH FILES
+.TP
+.I ~/.local/share/sysinsight/
+Local history database. Delete this directory to remove all collected data.
+.TP
+.I ~/.cache/sysinsight/
+Compiled benchmark engine.
+.SH PRIVACY
+No telemetry. The program makes no network connections unless the user enables "Allow internet checks" or runs a LAN scan.
+.SH SEE ALSO
+/usr/share/doc/sysinsight/PRIVACY.md, /usr/share/doc/sysinsight/SECURITY.md
