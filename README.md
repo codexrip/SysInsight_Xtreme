@@ -1,4 +1,6 @@
-# SysInsight Extreme v0.2.0
+# SysInsight Extreme
+
+Current version: see `version.py`, or run `sysinsight --version`. Install guide: https://codexrip.github.io/SysInsight_Xtreme/guide.html
 
 A Linux hardware-intelligence workstation (HWiNFO + health scoring + stress lab + security audit) for Zorin/Ubuntu/Debian.
 
@@ -96,3 +98,10 @@ Phase 5 .deb/Flatpak packaging.
 - Fixed: the window and dashboard showed "v0.2.0". The version now comes from one file (`version.py`).
 - `sysinsight --version` also prints which folder it runs from, to spot an old `install.sh` copy shadowing the package.
 - The package warns if an old copy is found in `/usr/local`; `install.sh` refuses to run next to the .deb. See `docs/guide.html` for the cleanup commands.
+
+## v0.3.3 (first fixes from a real-hardware report)
+- Security scan no longer fails on exposed services; the same service on IPv4 and IPv6 is reported once, with clear advice.
+- `zram`/loop devices are no longer listed as physical drives.
+- All parsed commands run in the C locale, so non-English systems (e.g. Urdu dates in journalctl) parse correctly.
+- Repeated copies of one kernel error count as one problem; idle PCIe link slow-downs no longer reduce the score.
+- Benchmark table shows the engine for native results; battery "cycles" shows n/a when the firmware reports none.

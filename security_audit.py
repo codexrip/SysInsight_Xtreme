@@ -307,25 +307,38 @@ def run_security_audit(
     try:
         ports = ports if ports is not None else C.listening()
         exposed = [p for p in ports if p.get("exposed") and p.get("proto") == "TCP"]
+        # One finding per service/port: the same daemon is usually bound on both IPv4 (0.0.0.0) and IPv6 (::)
+        by_key: dict[tuple, dict] = {}
         for p in exposed:
+            k = (p["port"], p.get("process"))
+            if k in by_key:
+                by_key[k]["_addrs"].append(p["address"])
+            else:
+                by_key[k] = dict(p, _addrs=[p["address"]])
+        unique = list(by_key.values())
+        for p in unique:
             if p["port"] in C.RISKY_PORTS:
                 sev = "CRITICAL" if p["port"] in (23, 512, 513, 514, 5900, 6379, 27017) else "HIGH"
+                proc = p.get("process") or ""
+                known = bool(proc) and not proc.startswith("(")
+                who = proc if known else f"the service on port {p['port']}"
+                addrs = ", ".join(dict.fromkeys(p["_addrs"]))
                 add(
                     sev, "Network Exposure",
                     f"Sensitive service exposed: {C.RISKY_PORTS[p['port']]} on port {p['port']}",
-                    f"Bound to {p['address']} (reachable outside localhost).",
-                    f"{p['proto']} {p['address']}:{p['port']} pid={p['pid']} proc={p['process']}",
+                    f"Bound to {addrs} (reachable outside localhost).",
+                    f"{p['proto']} {addrs}:{p['port']} pid={p['pid']} proc={proc or 'unknown (unlock root to see)'}",
                     "psutil/ss socket binding analysis", "High",
                     "Remote hosts on LAN/network can attempt connections to this service.",
-                    f"Bind {p['process']} to 127.0.0.1 or block TCP port {p['port']} in firewall.",
+                    f"Bind {who} to 127.0.0.1 (its configuration file) or block TCP port {p['port']} in the firewall.",
                     "Confirmed",
                 )
-        if exposed:
+        if unique:
             add(
                 "INFORMATIONAL", "Network Exposure",
-                f"{len(exposed)} network-reachable TCP socket(s)",
-                ", ".join(f"{p['port']}/{p['process']}" for p in exposed[:12]),
-                "Socket table scan", "High",
+                f"{len(unique)} network-reachable TCP service(s)",
+                ", ".join(f"{p['port']}/{p.get('process') or '?'}" for p in unique[:12]),
+                "Socket table scan", "psutil/ss socket binding analysis", "High",
                 "Services listening on wildcard or LAN interfaces.",
                 "Ensure each exposed port is intentionally shared.", "Informational",
             )

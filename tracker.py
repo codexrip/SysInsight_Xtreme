@@ -299,7 +299,8 @@ def save_settings(settings: dict) -> None:
 
 def _run(cmd: list[str], timeout: int = 3) -> str:
     try:
-        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout).stdout.strip()
+        return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                              env={**os.environ, "LC_ALL": "C", "LANG": "C", "LANGUAGE": "C"}).stdout.strip()
     except Exception:
         return ""
 

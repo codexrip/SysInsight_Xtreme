@@ -20,6 +20,8 @@ Normalizes effective weights across available components — never gives UNKNOWN
 """
 from __future__ import annotations
 
+import re
+
 import os
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -33,6 +35,18 @@ try:
     import psutil
 except ImportError:
     psutil = None
+
+
+_JOURNAL_PREFIX = re.compile(r"^\S+\s+\d+\s+[\d:]+\s+\S+\s+kernel:\s*")
+
+
+def _distinct_kernel_errors(kerr) -> list[str]:
+    """Group kernel error lines by message with timestamps/numbers removed."""
+    seen: dict[str, str] = {}
+    for line in kerr or []:
+        key = re.sub(r"\d+", "#", _JOURNAL_PREFIX.sub("", str(line)))[:120]
+        seen.setdefault(key, line)
+    return list(seen.values())
 
 
 def score_to_status(score: float | None) -> str:
@@ -649,11 +663,11 @@ def evaluate_all(allow_prompt: bool = False, force: bool = False) -> dict:
         if pcie:
             down = [x for x in pcie if x.get("bottleneck_warning") != "Optimal"]
             bus_checks.append(_make_check(
-                "PCIe Link Negotiation", f"{len(pcie)} functions ({len(down)} below max while active)",
-                "Active links at negotiated speed", "-3 per non-suspended link below max spec (cap 20; may reflect ASPM)",
-                100.0, min(20.0, len(down) * 3.0),
-                "All active PCIe links optimal" if not down else f"ASPM/link mismatch on {down[0]['device']}",
-                "/sys/bus/pci/devices/*/current_link_*", "GOOD" if not down else "FAIR", "Measured",
+                "PCIe Link Negotiation", f"{len(pcie)} functions ({len(down)} below max speed right now)",
+                "Links usable at their negotiated speed", "No score penalty: idle links normally slow down to save power (ASPM)",
+                100.0, 0.0,
+                "All active PCIe links optimal" if not down else f"{len(down)} link(s) currently below max speed (normal power saving at idle; re-check under load)",
+                "/sys/bus/pci/devices/*/current_link_*", "GOOD", "Measured",
             ))
         else:
             bus_missing.append("No PCIe sysfs devices detected")
@@ -664,12 +678,14 @@ def evaluate_all(allow_prompt: bool = False, force: bool = False) -> dict:
     # 13. Operating System
     try:
         fu_ded = min(40.0, len(failed_units) * 15.0)
-        ke_ded = min(30.0, len(kerr) * 2.0)
+        kdistinct = _distinct_kernel_errors(kerr)
+        # repeats of one message are a single problem seen many times: -4 per distinct message, -0.5 per extra repeat (max -6)
+        ke_ded = min(30.0, len(kdistinct) * 4.0 + min(6.0, max(0, len(kerr) - len(kdistinct)) * 0.5))
         os_checks = [
             _make_check("Systemd Unit Stability", f"{len(failed_units)} failed", "0 failed systemd units", "-15/unit (cap 40)", 50.0, fu_ded,
                         "All enabled services healthy" if fu_ded == 0 else f"Failed: {', '.join(failed_units[:4])}", "systemctl --failed", "GOOD" if fu_ded == 0 else "WARNING"),
-            _make_check("Kernel Error Log", f"{len(kerr)} error(s)", "0 kernel errors this boot", "-2/error (cap 30)", 50.0, ke_ded,
-                        "No kernel errors logged" if ke_ded == 0 else f"{len(kerr)} kernel error(s) this boot", kerr[-1][:100] if kerr else "journalctl -k -p err", "GOOD" if ke_ded == 0 else "WARNING"),
+            _make_check("Kernel Error Log", f"{len(kerr)} error(s), {len(kdistinct)} distinct", "0 kernel errors this boot", "-4/distinct message, -0.5/repeat (cap 30)", 50.0, ke_ded,
+                        "No kernel errors logged" if ke_ded == 0 else f"{len(kerr)} kernel error(s) this boot ({len(kdistinct)} distinct)", kerr[-1][:100] if kerr else "journalctl -k -p err", "GOOD" if ke_ded == 0 else "WARNING"),
         ]
         os_recs = [f"Inspect failed unit: systemctl status {failed_units[0]}"] if failed_units else []
         add_comp("Operating System", os_checks, [], "High", os_recs, "Startup & Boot")

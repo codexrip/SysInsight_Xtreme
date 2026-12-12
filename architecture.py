@@ -287,6 +287,7 @@ def hardware_pmu_counters(allow_prompt: bool = False) -> dict:
             proc = subprocess.run(
                 [perf_bin, "stat", "-x,", "-e", "cache-references,cache-misses,L1-dcache-loads,L1-dcache-load-misses,LLC-loads,LLC-load-misses", "-a", "--", "sleep", "0.2"],
                 capture_output=True, text=True, timeout=5,
+                env={**os.environ, "LC_ALL": "C", "LANG": "C", "LANGUAGE": "C"},
             )
             raw_err = proc.stderr or ""
         except Exception as exc:

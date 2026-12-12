@@ -7,6 +7,8 @@
   <project_license>GPL-3.0-or-later</project_license>
   <url type="homepage">https://github.com/codexrip/SysInsight_Xtreme</url>
   <url type="bugtracker">https://github.com/codexrip/SysInsight_Xtreme/issues</url>
+  <developer_name>codexrip</developer_name>
+  <icon type="stock">sysinsight</icon>
   <launchable type="desktop-id">sysinsight.desktop</launchable>
   <description>
     <p>SysInsight Extreme shows what is inside your computer and how healthy it is: live sensors, graded health with explanations, a stress lab, a native benchmark and a read-only security audit.</p>
@@ -15,5 +17,5 @@
   <categories><category>System</category><category>Monitor</category></categories>
   <provides><binary>sysinsight</binary></provides>
   <content_rating type="oars-1.1"/>
-  <releases><release version="0.3.2" date="2026-12-12"/></releases>
+  <releases><release version="0.3.3" date="2026-12-12"/></releases>
 </component>

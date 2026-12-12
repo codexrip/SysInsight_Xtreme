@@ -61,10 +61,16 @@ def meta_value(
     }
 
 
+VIRTUAL_DISK_PREFIXES = ("zram", "loop", "ram", "nbd", "dm-")
+# Parsed command output must not depend on the user's language (a localized journalctl/ip/lsblk breaks text parsing)
+C_LOCALE_ENV = {"LC_ALL": "C", "LANG": "C", "LANGUAGE": "C"}
+
+
 def run(cmd: list[str], timeout: int = 10, include_err: bool = False) -> str:
     try:
         r = subprocess.run(
             cmd,
+            env={**os.environ, **C_LOCALE_ENV},
             stdin=subprocess.DEVNULL,
             capture_output=True,
             text=True,
@@ -935,7 +941,7 @@ def battery() -> list[dict]:
         res.append({
             "name": os.path.basename(d), "status": status, "capacity": g("capacity"),
             "health": health, "wear": (100 - health) if health is not None else None,
-            "cycles": g("cycle_count"), "technology": read(d + "/technology", "n/a"),
+            "cycles": (g("cycle_count") or None), "technology": read(d + "/technology", "n/a"),
             "manufacturer": read(d + "/manufacturer", "n/a"), "model": read(d + "/model_name", "n/a"),
             "serial": read(d + "/serial_number", "n/a"),
             "voltage": volt / 1e6 if volt else None,
@@ -1034,8 +1040,8 @@ def block_devices() -> list[list[str]]:
     rows = []
     try:
         for d in json.loads(out)["blockdevices"]:
-            if d.get("type") != "disk":
-                continue
+            if d.get("type") != "disk" or str(d.get("name", "")).startswith(VIRTUAL_DISK_PREFIXES):
+                continue            # zram (compressed RAM), loop, ram and network block devices are not physical drives
             rota = d.get("rota")
             kind = "NVMe SSD" if (d.get("tran") == "nvme") else ("HDD" if str(rota) in ("1", "True", "true") else "SSD")
             rows.append([

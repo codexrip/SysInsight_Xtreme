@@ -95,6 +95,14 @@ def _before_after_section(health_rep: dict) -> tuple[str, str]:
     return (f"Before / After Comparison (vs Baseline {b_date})", _table(["Metric / Component", "Baseline (Before)", "Current (After)", "Change"], rows))
 
 
+def _bench_engine(x: dict) -> str:
+    d = x.get("details") or {}
+    eng, val = d.get("engine"), d.get("validity")
+    if not eng and str(x.get("component", "")).startswith("native_"):
+        eng, val = "SysInsight native engine", val or "Valid"
+    return f"{eng or 'n/a'} ({val})" if val else f"{eng or 'n/a'}"
+
+
 def build_sections(lan: bool = False, allow_prompt: bool = False, mode: str = "technical", mask_sensitive: bool = False):
     health_rep = H.evaluate_all(allow_prompt=allow_prompt)
     diag_rep = D.run_diagnostics(allow_prompt=allow_prompt, health=health_rep)
@@ -180,7 +188,7 @@ def build_sections(lan: bool = False, allow_prompt: bool = False, mode: str = "t
         S.append(("Recorded Benchmarks", _table(
             ["Timestamp", "Component", "Score", "Unit", "Engine / Validity"],
             [[time.strftime("%Y-%m-%d %H:%M", time.localtime(x["ts"])), x["component"], f"{x['score']:.2f}", x["unit"],
-              f"{x['details'].get('engine', '')} ({x['details'].get('validity', '')})"] for x in benches],
+              _bench_engine(x)] for x in benches],
         )))
 
     sec_res = SA.run_security_audit(allow_prompt=allow_prompt)
