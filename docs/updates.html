@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysInsight Xtreme updates</title>
+<style>:root{--bg:#0d0f16;--tx:#e8ebf5;--mu:#8a92a8;--ac:#6c8cff;--p:#151823;--bd:#262b3d}
+@media(prefers-color-scheme:light){:root{--bg:#fafbff;--tx:#161a28;--mu:#5b6377;--ac:#3355d6;--p:#fff;--bd:#d9deec}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 16px}
+h2{margin-top:34px}.mu{color:var(--mu)}a{color:var(--ac)}code{background:var(--p);padding:1px 5px;border-radius:4px}
+pre{background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow:auto}</style></head><body><main>
+<p><a href="index.html">← Home</a></p><h1>Automatic updates (APT repository)</h1>
+<p class="mu">Optional. Do this once and new versions arrive through Software Updater or <code>sudo apt upgrade</code>, like any other package. Debian/Ubuntu-family systems only.</p>
+<h2>Add the repository</h2>
+<pre>sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://codexrip.github.io/SysInsight_Xtreme/apt/sysinsight.gpg | sudo tee /etc/apt/keyrings/sysinsight.gpg &gt;/dev/null
+echo "deb [signed-by=/etc/apt/keyrings/sysinsight.gpg] https://codexrip.github.io/SysInsight_Xtreme/apt stable main" | sudo tee /etc/apt/sources.list.d/sysinsight.list
+sudo apt update
+sudo apt install sysinsight</pre>
+<p>If <code>curl</code> is missing: <code>sudo apt install curl</code>.</p>
+<h2>What this trusts</h2>
+<p>The key is limited to this one repository (<code>signed-by</code>), so it cannot vouch for packages from anywhere else. Every update is signed; apt refuses anything that was altered. Packages install files as root, so only add repositories you trust.</p>
+<h2>Check the key yourself</h2>
+<p>Key fingerprint: <code id="fp">(published with the first signed release)</code>. Compare it with the one in the GitHub repository before you trust the key.</p>
+<h2>Remove</h2>
+<pre>sudo rm /etc/apt/sources.list.d/sysinsight.list /etc/apt/keyrings/sysinsight.gpg
+sudo apt update</pre>
+</main></body></html>

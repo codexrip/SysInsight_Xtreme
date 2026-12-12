@@ -1,0 +1,18 @@
+Package: sysinsight
+Version: 0.3.1
+Section: utils
+Homepage: https://github.com/codexrip/SysInsight_Xtreme
+Priority: optional
+Architecture: all
+Maintainer: codexrip <234413594+codexrip@users.noreply.github.com>
+Depends: python3 (>= 3.10), python3-pyqt6, python3-psutil, pkexec | policykit-1
+Recommends: build-essential, dmidecode, smartmontools, nvme-cli, lm-sensors, pciutils, usbutils, iproute2, stress-ng
+Suggests: fio, glmark2, mesa-utils, vulkan-tools
+Description: Linux hardware diagnostics, sensors and stability testing
+ Local-only hardware health, sensor monitor, native benchmark and
+ verifying stability test. Runs unprivileged; root data is read through a
+ small allowlisted read-only helper. No telemetry.
+Filename: pool/main/s/sysinsight/sysinsight_0.3.1_all.deb
+Size: 155336
+MD5sum: c542174169c5e61ea1ca6b3097fa0512
+SHA256: 7c39ee31db7d4bd64978b8f057b862dd17362d0e8a90039cf87b2eed3e5d4a3b

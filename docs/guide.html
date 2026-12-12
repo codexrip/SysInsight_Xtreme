@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SysInsight Xtreme guide</title>
+<style>:root{--bg:#0d0f16;--tx:#e8ebf5;--mu:#8a92a8;--ac:#6c8cff;--p:#151823;--bd:#262b3d}
+@media(prefers-color-scheme:light){:root{--bg:#fafbff;--tx:#161a28;--mu:#5b6377;--ac:#3355d6;--p:#fff;--bd:#d9deec}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 16px}
+h2{margin-top:34px}.mu{color:var(--mu)}a{color:var(--ac)}code{background:var(--p);padding:1px 5px;border-radius:4px}
+pre{background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:12px;overflow:auto}</style></head><body><main>
+<p><a href="index.html">← Home</a></p><h1>Guide</h1>
+<p class="mu">For Debian/Ubuntu-family systems (Zorin, Mint, Pop!_OS, Ubuntu, Debian). Early beta.</p>
+
+<h2>1. Download and check</h2>
+<p>Download the <code>.deb</code> and <code>SHA256SUMS</code> from the home page into the same folder (usually Downloads), then open a terminal there:</p>
+<pre>cd ~/Downloads
+sha256sum -c SHA256SUMS</pre>
+<p>It should print <code>sysinsight_0.3.1_all.deb: OK</code>. This catches damaged downloads. If it says FAILED, download again.</p>
+
+<h2>2. Install</h2>
+<pre>sudo apt install ./sysinsight_0.3.1_all.deb</pre>
+<p>This also installs what it needs (Python, Qt, psutil) and suggested tools (compiler, smartmontools, lm-sensors and others). You can instead double-click the file to use the Software installer.</p>
+
+<h2>3. Start it</h2>
+<p>Open <strong>SysInsight Extreme</strong> from your app menu, or run <code>sysinsight</code> in a terminal.</p>
+
+<h2>4. See more with "Unlock"</h2>
+<p>Some readings need administrator rights (drive health, RAM module details, firewall rules). Click <strong>Unlock Root Telemetry</strong> in the sidebar. You are asked for your password once. The app itself keeps running as you; only a small read-only helper is elevated. Skip this if you prefer. You simply see fewer details.</p>
+
+<h2>5. Which tab for what</h2>
+<ul>
+<li><strong>Dashboard, Health Analysis, Insights</strong>: overall state and plain-language reasons.</li>
+<li><strong>Sensor Monitor</strong>: every sensor with min/max/average; record to CSV.</li>
+<li><strong>Native Benchmark</strong>: accurate speed tests plus a stability test that looks for calculation errors.</li>
+<li><strong>Stress Lab</strong>: a heat test with a cooling score.</li>
+<li><strong>Security</strong>: read-only audit of firewall, accounts, SSH and more.</li>
+</ul>
+
+<h2>6. Safety</h2>
+<ul>
+<li>Run stress tests on a healthy, ventilated machine, ideally plugged in. They stop automatically at the temperature limit, but they still push hardware hard.</li>
+<li>Save your work first. A stability test can freeze a machine that has a real fault.</li>
+<li>This software comes with <strong>no warranty</strong> (GPL-3.0-or-later).</li>
+</ul>
+
+<h2>7. Command line</h2>
+<pre>sysinsight --health            # health and performance as JSON
+sysinsight --security          # security audit as JSON
+sysinsight --native-bench      # quick benchmark (use "full" for the long one)
+sysinsight --native-stability 60   # 60-second error-checking test
+sysinsight --report            # HTML report in ~/SysInsight-Reports
+sysinsight --report --customer # same, with serials, addresses and names hidden</pre>
+<p>Check a customer report by eye before sharing it.</p>
+
+<h2>8. Privacy</h2>
+<p>No telemetry and no upload code. Data stays in <code>~/.local/share/sysinsight</code>. Internet checks and LAN scans are off unless you enable them in Settings. See the <a href="https://github.com/codexrip/SysInsight_Xtreme/blob/main/PRIVACY.md">privacy notes</a>.</p>
+
+<h2>9. Problems</h2>
+<ul>
+<li><strong>Few sensors:</strong> install <code>lm-sensors</code> (<code>sudo apt install lm-sensors</code>) and restart the app. Virtual machines expose very little.</li>
+<li><strong>Native benchmark says no compiler:</strong> <code>sudo apt install build-essential</code>.</li>
+<li><strong>Background history:</strong> off by default so your boot is not slowed. Turn it on in Settings ("Record history in the background") if you want long-term charts.</li>
+<li><strong>Report a bug:</strong> <a href="https://github.com/codexrip/SysInsight_Xtreme/issues">GitHub issues</a>. Do not post reports containing personal data.</li>
+</ul>
+
+<h2>10. Remove</h2>
+<pre>sudo apt remove sysinsight
+rm -r ~/.local/share/sysinsight ~/.cache/sysinsight   # optional: deletes your history</pre>
+</main></body></html>
