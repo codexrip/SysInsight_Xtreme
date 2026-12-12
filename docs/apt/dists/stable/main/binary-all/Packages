@@ -1,5 +1,5 @@
 Package: sysinsight
-Version: 0.3.1
+Version: 0.3.2
 Section: utils
 Homepage: https://github.com/codexrip/SysInsight_Xtreme
 Priority: optional
@@ -12,7 +12,7 @@ Description: Linux hardware diagnostics, sensors and stability testing
  Local-only hardware health, sensor monitor, native benchmark and
  verifying stability test. Runs unprivileged; root data is read through a
  small allowlisted read-only helper. No telemetry.
-Filename: pool/main/s/sysinsight/sysinsight_0.3.1_all.deb
-Size: 155336
-MD5sum: c542174169c5e61ea1ca6b3097fa0512
-SHA256: 7c39ee31db7d4bd64978b8f057b862dd17362d0e8a90039cf87b2eed3e5d4a3b
+Filename: pool/main/s/sysinsight/sysinsight_0.3.2_all.deb
+Size: 155700
+MD5sum: 98b7df4e82e0d4b520d1487fef1d59d2
+SHA256: e1675ae4a1eec531b7ac23d54a285f09f2973d56922e3a057438e7c3acd58d50

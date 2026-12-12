@@ -2,21 +2,29 @@ Origin: SysInsight Xtreme
 Label: SysInsight Xtreme
 Suite: stable
 Codename: stable
-Date: Sat, 12 Dec 2026 05:24:11 UTC
-Architectures: all amd64 arm64
+Date: Sat, 12 Dec 2026 07:11:56 UTC
+Architectures: all amd64 arm64 i386 armhf
 Components: main
 Description: SysInsight Xtreme APT repository
 MD5Sum:
- 899ee46320daa4a9d72fdd3b98b5d7b6      903 main/binary-all/Packages
- d7e97d50b6ba16f7858b13399338cf99      612 main/binary-all/Packages.gz
+ c46d1756fcb860e18dfbc5d1d331b48a      903 main/binary-all/Packages
+ cffe4e37d0b4f3da4e8f7a239636529e      612 main/binary-all/Packages.gz
  d41d8cd98f00b204e9800998ecf8427e        0 main/binary-amd64/Packages
  35c270444aff1698297b818b9823bb7a       29 main/binary-amd64/Packages.gz
  d41d8cd98f00b204e9800998ecf8427e        0 main/binary-arm64/Packages
  35c270444aff1698297b818b9823bb7a       29 main/binary-arm64/Packages.gz
+ d41d8cd98f00b204e9800998ecf8427e        0 main/binary-i386/Packages
+ 35c270444aff1698297b818b9823bb7a       29 main/binary-i386/Packages.gz
+ d41d8cd98f00b204e9800998ecf8427e        0 main/binary-armhf/Packages
+ 35c270444aff1698297b818b9823bb7a       29 main/binary-armhf/Packages.gz
 SHA256:
- e7524913d8fe9a6e425180978b18d7410ec9b15cb8e033e2b1ff57e3a86bda68      903 main/binary-all/Packages
- 5cc4b1d5503f8bf2f88c765bff8f55972e6fe9d0cb6eefb86f79b30eb9e5dacb      612 main/binary-all/Packages.gz
+ 031618983499f9548bd80f4480c041aaaaec38080af873e11d3bb3fea95ac243      903 main/binary-all/Packages
+ 800e4dd27107843a0a40e1bc4c0319d2c84779f5712a7dad840f33d3c564db3e      612 main/binary-all/Packages.gz
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855        0 main/binary-amd64/Packages
  6d800e59ca41dddf7c8435ac74029513bc8ee65af025cb0e4e8ce077d30f80f5       29 main/binary-amd64/Packages.gz
  e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855        0 main/binary-arm64/Packages
  6d800e59ca41dddf7c8435ac74029513bc8ee65af025cb0e4e8ce077d30f80f5       29 main/binary-arm64/Packages.gz
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855        0 main/binary-i386/Packages
+ 6d800e59ca41dddf7c8435ac74029513bc8ee65af025cb0e4e8ce077d30f80f5       29 main/binary-i386/Packages.gz
+ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855        0 main/binary-armhf/Packages
+ 6d800e59ca41dddf7c8435ac74029513bc8ee65af025cb0e4e8ce077d30f80f5       29 main/binary-armhf/Packages.gz
