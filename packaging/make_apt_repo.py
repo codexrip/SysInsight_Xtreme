@@ -6,7 +6,7 @@
 
 Run this on YOUR computer, where your signing key lives. Needs only python3, dpkg-deb and gpg.
 
-    python3 packaging/make_apt_repo.py --key YOURKEYID --deb dist/sysinsight_0.3.1_all.deb --out docs/apt
+    python3 packaging/make_apt_repo.py --key YOURKEYID --deb dist/sysinsight_0.3.2_all.deb --out docs/apt
 
 Result (publish the whole --out folder, e.g. through GitHub Pages):
     pool/main/s/sysinsight/*.deb        the packages (older versions are kept)
@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 
 SUITE, COMPONENT = "stable", "main"
-ARCHES = ["all", "amd64", "arm64"]          # packages are arch "all"; the others are empty indexes so apt never warns
+ARCHES = ["all", "amd64", "arm64", "i386", "armhf"]          # packages are arch "all"; the others are empty indexes so apt never warns
 
 
 def digests(path: Path):

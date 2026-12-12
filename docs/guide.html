@@ -12,10 +12,10 @@ pre{background:var(--p);border:1px solid var(--bd);border-radius:8px;padding:12p
 <p>Download the <code>.deb</code> and <code>SHA256SUMS</code> from the home page into the same folder (usually Downloads), then open a terminal there:</p>
 <pre>cd ~/Downloads
 sha256sum -c SHA256SUMS</pre>
-<p>It should print <code>sysinsight_0.3.1_all.deb: OK</code>. This catches damaged downloads. If it says FAILED, download again.</p>
+<p>It should print <code>sysinsight_0.3.2_all.deb: OK</code>. This catches damaged downloads. If it says FAILED, download again.</p>
 
 <h2>2. Install</h2>
-<pre>sudo apt install ./sysinsight_0.3.1_all.deb</pre>
+<pre>sudo apt install ./sysinsight_0.3.2_all.deb</pre>
 <p>This also installs what it needs (Python, Qt, psutil) and suggested tools (compiler, smartmontools, lm-sensors and others). You can instead double-click the file to use the Software installer.</p>
 
 <h2>3. Start it</h2>
@@ -60,7 +60,16 @@ sysinsight --report --customer # same, with serials, addresses and names hidden<
 <li><strong>Report a bug:</strong> <a href="https://github.com/codexrip/SysInsight_Xtreme/issues">GitHub issues</a>. Do not post reports containing personal data.</li>
 </ul>
 
-<h2>10. Remove</h2>
+<h2>10. Upgrading from the old installer (install.sh)</h2>
+<p>If you ever installed an early version with <code>install.sh</code>, that old copy lives in <code>/usr/local</code> and is started <em>instead of</em> the package. Check with <code>sysinsight --version</code>: it prints the version and the folder it runs from (the package runs from <code>/usr/lib/sysinsight</code>). To remove the old copy:</p>
+<pre>pkill -f "main.py --tracker" ; true
+sudo rm -rf /usr/local/share/sysinsight
+sudo rm -f /usr/local/bin/sysinsight /usr/local/libexec/sysinsight-helper /usr/local/libexec/sysinsight-root
+sudo rm -f /usr/share/polkit-1/actions/com.sysinsight.helper.policy /usr/share/polkit-1/actions/com.sysinsight.root.policy
+rm -f ~/.local/bin/sysinsight ~/.local/share/applications/sysinsight.desktop ~/.config/autostart/sysinsight-tracker.desktop ~/.config/autostart/sysinsight.desktop
+hash -r</pre>
+
+<h2>11. Remove</h2>
 <pre>sudo apt remove sysinsight
 rm -r ~/.local/share/sysinsight ~/.cache/sysinsight   # optional: deletes your history</pre>
 </main></body></html>

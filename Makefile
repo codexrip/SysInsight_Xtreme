@@ -7,7 +7,7 @@ BINDIR  ?= $(PREFIX)/bin
 SHARE   ?= $(PREFIX)/share
 PY      ?= /usr/bin/python3
 MODULES  = architecture.py benchmarks.py collectors.py diagnostic_tests.py diagnostics.py health_engine.py \
-           hw_database.py insights_engine.py main.py native_bench.py privileged_helper.py report.py \
+           hw_database.py insights_engine.py main.py version.py native_bench.py privileged_helper.py report.py \
            security_audit.py sensor_engine.py smart_notify.py stress_lab.py tracker.py ui.py ui_xtreme.py
 
 .PHONY: install uninstall test deb

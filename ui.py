@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 codexrip (SysInsight Xtreme project)
 # This program comes with ABSOLUTELY NO WARRANTY; see the LICENSE file.
-"""SysInsight Extreme v0.2.0 GUI (PyQt6) — deep hardware intelligence, live charts & diagnostics."""
+"""SysInsight Extreme GUI (PyQt6) — deep hardware intelligence, live charts & diagnostics."""
 from __future__ import annotations
 
 import collections
@@ -39,6 +39,7 @@ import report as R
 import security_audit as SA
 import smart_notify as SN  # noqa: F401
 import tracker as T
+from version import VERSION
 
 # ----------------------------------------------------------------------------- SysInsight Pro Palette & QSS
 BG = "#0B0F17"
@@ -3894,7 +3895,7 @@ class SettingsPage(Page):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("SysInsight Extreme v0.2.0")
+        self.setWindowTitle(f"SysInsight Extreme v{VERSION}")
         self.resize(1460, 920)
         self.scanning = False
         self.pending = 0
@@ -3917,7 +3918,7 @@ class MainWindow(QMainWindow):
             host = socket.gethostname()
         except Exception:
             host = "linux-host"
-        sub = QLabel(f"v0.2.0 · {host}")
+        sub = QLabel(f"v{VERSION} · {host}")
         sub.setObjectName("muted")
         sv.addWidget(logo)
         sv.addWidget(sub)
@@ -4004,7 +4005,7 @@ class MainWindow(QMainWindow):
         tb.setContentsMargins(24, 8, 24, 8)
         tb.setSpacing(10)
 
-        c_app = QLabel("SysInsight Extreme v0.2.0"); c_app.setObjectName("crumb_app")
+        c_app = QLabel(f"SysInsight Extreme v{VERSION}"); c_app.setObjectName("crumb_app")
         c_sep = QLabel("/"); c_sep.setObjectName("crumb_sep")
         self.crumb_page = QLabel("Dashboard"); self.crumb_page.setObjectName("crumb_page")
         tb.addWidget(c_app); tb.addWidget(c_sep); tb.addWidget(self.crumb_page)
@@ -4246,7 +4247,7 @@ def _setup_tray(app, w):
 def main():
     global _disp
     app = QApplication(sys.argv)
-    app.setApplicationName("SysInsight Extreme v0.2.0")
+    app.setApplicationName(f"SysInsight Extreme v{VERSION}")
     app.setStyleSheet(QSS)
     _disp = _Dispatcher()
     QThreadPool.globalInstance().setMaxThreadCount(4)

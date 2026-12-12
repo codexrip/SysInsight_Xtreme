@@ -91,3 +91,8 @@ Phase 5 .deb/Flatpak packaging.
 ## v0.3.1
 - Settings: **Record history in the background** (off by default; nothing starts at login unless you turn it on).
 - Signed APT repository support: see `packaging/RELEASING.md` and the site's `updates.html`.
+
+## v0.3.2
+- Fixed: the window and dashboard showed "v0.2.0". The version now comes from one file (`version.py`).
+- `sysinsight --version` also prints which folder it runs from, to spot an old `install.sh` copy shadowing the package.
+- The package warns if an old copy is found in `/usr/local`; `install.sh` refuses to run next to the .deb. See `docs/guide.html` for the cleanup commands.

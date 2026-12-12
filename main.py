@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 codexrip (SysInsight Xtreme project)
 # This program comes with ABSOLUTELY NO WARRANTY; see the LICENSE file.
-"""SysInsight Extreme v0.3.1 entry point.
+"""SysInsight Extreme entry point.
 
   sysinsight                         Open the PyQt6 diagnostic workstation (unprivileged; root-only reads via the polkit helper)
   sysinsight --root                  (advanced) run everything as root from the installed copy
@@ -28,7 +28,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-VERSION = "0.3.1"
+from version import VERSION  # noqa: E402
 def _first_existing(*paths: str) -> str:
     """Local installer layout first-class, distro-package layout (/usr/lib/sysinsight) also supported."""
     return next((p for p in paths if os.path.exists(p)), paths[0])
@@ -74,7 +74,7 @@ def _maybe_root_mode(args: argparse.Namespace) -> None:
 def main():
     ap = argparse.ArgumentParser(
         prog="sysinsight",
-        description="SysInsight Extreme v0.3.1 — Deep Linux Hardware Intelligence, Diagnostics & Security Suite",
+        description=f"SysInsight Extreme v{VERSION} — Deep Linux Hardware Intelligence, Diagnostics & Security Suite",
     )
     ap.add_argument("--version", action="store_true", help="print version and exit")
     ap.add_argument("--root", action="store_true", help="(advanced) run the whole app as root via polkit; installed copy only")
@@ -101,7 +101,7 @@ def main():
     _maybe_root_mode(a)
 
     if a.version:
-        print(f"SysInsight Extreme {VERSION}")
+        print(f"SysInsight Extreme {VERSION} (running from {os.path.dirname(os.path.abspath(__file__))})")
     elif a.tracker:
         import tracker
         tracker.run_forever()

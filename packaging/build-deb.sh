@@ -5,7 +5,7 @@
 # Reproducible .deb build:  sh packaging/build-deb.sh   ->  dist/sysinsight_<ver>_all.deb
 set -eu
 cd "$(dirname "$0")/.."
-VER=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' main.py)
+VER=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' version.py)
 PKG=sysinsight
 ROOT=$(mktemp -d)
 export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-1796947200}   # fixed date => identical bytes on every build
@@ -32,6 +32,11 @@ cat > "$ROOT/DEBIAN/postinst" <<'PST'
 set -e
 if [ "$1" = configure ]; then
   python3 -m compileall -q /usr/lib/sysinsight >/dev/null 2>&1 || true
+  if [ -e /usr/local/bin/sysinsight ] || [ -d /usr/local/share/sysinsight ]; then
+    echo "WARNING: an OLD copy of SysInsight (installed with install.sh) is still in /usr/local."
+    echo "It is started instead of this package. Remove it with:"
+    echo "  sudo rm -rf /usr/local/share/sysinsight; sudo rm -f /usr/local/bin/sysinsight /usr/local/libexec/sysinsight-helper /usr/local/libexec/sysinsight-root"
+  fi
 fi
 exit 0
 PST

@@ -4,7 +4,7 @@
 # This program comes with ABSOLUTELY NO WARRANTY; see the LICENSE file.
 set -euo pipefail
 
-APP_NAME="SysInsight Extreme v0.2.0"
+APP_NAME="SysInsight Extreme"
 INSTALL_DIR="/usr/local/share/sysinsight"
 LIBEXEC_DIR="/usr/local/libexec"
 HELPER_BIN="$LIBEXEC_DIR/sysinsight-helper"
@@ -56,6 +56,9 @@ uninstall_sysinsight() {
   sudo rm -rf "$INSTALL_DIR"
   sudo rm -f "$HELPER_BIN" "$ROOT_WRAPPER" "$POLKIT_POLICY" "$POLKIT_ROOT_POLICY" "$LAUNCHER" "$DESKTOP_FILE"
   rm -f "$TRACKER_DESKTOP" "$GUI_AUTOSTART_DESKTOP"
+  # leftovers of releases before 0.3.0 (old policy names and per-user launchers)
+  sudo rm -f /usr/share/polkit-1/actions/com.sysinsight.helper.policy /usr/share/polkit-1/actions/com.sysinsight.root.policy
+  rm -f "$TARGET_HOME/.local/bin/sysinsight" "$TARGET_HOME/.local/share/applications/sysinsight.desktop"
 
   if command -v update-desktop-database >/dev/null 2>&1; then
     sudo update-desktop-database /usr/share/applications >/dev/null 2>&1 || true
@@ -92,11 +95,17 @@ if [[ "${1:-}" == "--help" || "${1:-}" == "-h" ]]; then
   cat <<EOF
 Usage: bash install.sh [--uninstall [--purge-data]]
 
-Installs SysInsight Extreme v0.2.0 on Zorin OS, Ubuntu, or Debian-based Linux distributions.
+Installs SysInsight Extreme on Zorin OS, Ubuntu, or Debian-based Linux distributions.
   --uninstall                Remove installed files, privileged helper, Polkit policy, and autostart entries
   --uninstall --purge-data   Also prompt to delete ~/.local/share/sysinsight and ~/SysInsight-Reports
 EOF
   exit 0
+fi
+
+# Refuse to install side by side with the .deb package: two copies shadow each other and confuse updates.
+if command -v dpkg >/dev/null 2>&1 && dpkg -s sysinsight >/dev/null 2>&1; then
+  err "The 'sysinsight' .deb package is installed. Remove it first (sudo apt remove sysinsight) or keep using it; do not run both."
+  exit 1
 fi
 
 # Verify OS family
