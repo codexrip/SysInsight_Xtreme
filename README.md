@@ -87,3 +87,7 @@ Phase 5 .deb/Flatpak packaging.
 - Licensed under **GPL-3.0-or-later** (see `LICENSE`). **No warranty**: stress tests push hardware hard; use them on healthy, cooled machines.
 - Maintainer contact is currently GitHub only (a real e-mail can be added later).
 - Verified only in an Ubuntu 24.04 sandbox: build, install, purge, tests. Not yet verified: real hardware install, other distros, lintian.
+
+## v0.3.1
+- Settings: **Record history in the background** (off by default; nothing starts at login unless you turn it on).
+- Signed APT repository support: see `packaging/RELEASING.md` and the site's `updates.html`.

@@ -18,7 +18,7 @@ Section: utils
 Homepage: https://github.com/codexrip/SysInsight_Xtreme
 Priority: optional
 Architecture: all
-Maintainer: codexrip <codexrip@users.noreply.github.com>
+Maintainer: codexrip <234413594+codexrip@users.noreply.github.com>
 Depends: python3 (>= 3.10), python3-pyqt6, python3-psutil, pkexec | policykit-1
 Recommends: build-essential, dmidecode, smartmontools, nvme-cli, lm-sensors, pciutils, usbutils, iproute2, stress-ng
 Suggests: fio, glmark2, mesa-utils, vulkan-tools

@@ -11,6 +11,9 @@ Everything is stored locally in `~/.local/share/sysinsight/usage.db` (SQLite, ow
 
 Delete it at any time: remove that file, or the retention setting prunes old rows automatically. Reports are written to `~/SysInsight-Reports/` and only shared if you share them.
 
+## Background history (opt-in)
+By default nothing runs at login. If you tick "Record history in the background" in Settings, a small local logger starts at login and writes the same local database. Untick it to stop and remove the login entry.
+
 ## Network
 Off by default: internet checks and LAN scanning (see SECURITY.md). With them off, SysInsight contacts nobody.
 

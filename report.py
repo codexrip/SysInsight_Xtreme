@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 codexrip (SysInsight Xtreme project)
 # This program comes with ABSOLUTELY NO WARRANTY; see the LICENSE file.
-"""Full-system SysInsight Extreme v0.3.0 HTML report (Technical, Customer-Facing & Before/After)."""
+"""Full-system SysInsight Extreme v0.3.1 HTML report (Technical, Customer-Facing & Before/After)."""
 from __future__ import annotations
 
 import html
@@ -352,8 +352,8 @@ def render(health_rep: dict, findings: list[dict], sections: list[tuple[str, str
     host = C.system_info().get("Hostname", "localhost")
     return (
         f"<!doctype html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"<title>SysInsight Extreme v0.3.0 Report — {_e(host)}</title><style>{CSS}</style></head><body>"
-        f"<header><h1>◉ SysInsight Extreme v0.3.0 Report</h1><div class='muted'>{_e(host)} · {time.strftime('%Y-%m-%d %H:%M')} · "
+        f"<title>SysInsight Extreme v0.3.1 Report — {_e(host)}</title><style>{CSS}</style></head><body>"
+        f"<header><h1>◉ SysInsight Extreme v0.3.1 Report</h1><div class='muted'>{_e(host)} · {time.strftime('%Y-%m-%d %H:%M')} · "
         f"{_e(health_rep['confidence_label'])}</div>"
         f"<div class='badges'>"
         f"<div class='score' style='background:{h_col}22;color:{h_col}'>Overall PC Health: {h_score}/100 ({_e(health_rep['overall_status'])})</div>"

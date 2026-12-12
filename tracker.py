@@ -15,9 +15,11 @@ import json
 import os
 import pwd
 import re
+import shlex
 import shutil
 import sqlite3
 import subprocess
+import sys
 import threading
 import time
 from contextlib import contextmanager
@@ -1036,3 +1038,65 @@ def summary() -> dict:
     except Exception as exc:
         out["error"] = str(exc)
     return out
+
+
+# ----------------------------------------------------------------------------- opt-in background history logger
+_BG_NAME = "sysinsight-tracker.desktop"
+
+
+def _autostart_file() -> Path:
+    base = os.environ.get("XDG_CONFIG_HOME")
+    base_p = Path(base) if base else USER_HOME / ".config"
+    return base_p / "autostart" / _BG_NAME
+
+
+def _tracker_command() -> list[str]:
+    return [sys.executable or "/usr/bin/python3", str(Path(__file__).resolve().with_name("main.py")), "--tracker"]
+
+
+def _tracker_procs():
+    out = []
+    if psutil is None:
+        return out
+    me = os.getuid()
+    for p in psutil.process_iter(["pid", "uids", "cmdline"]):
+        try:
+            cmd = p.info.get("cmdline") or []
+            if "--tracker" in cmd and any(str(c).endswith("main.py") for c in cmd) and p.info["uids"].real == me:
+                out.append(p)
+        except Exception:
+            continue
+    return out
+
+
+def background_logging_enabled() -> bool:
+    return _autostart_file().exists()
+
+
+def set_background_logging(on: bool, start_now: bool = True) -> str:
+    """Opt-in login autostart of the history logger. Off by default; nothing runs at startup unless enabled here."""
+    f = _autostart_file()
+    if on:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        exec_line = " ".join(shlex.quote(c) for c in _tracker_command())
+        f.write_text(
+            "[Desktop Entry]\nType=Application\nName=SysInsight Extreme history logger\n"
+            "Comment=Records sensor history locally (no network)\n"
+            f"Exec={exec_line}\nIcon=utilities-system-monitor\nTerminal=false\nX-GNOME-Autostart-enabled=true\n",
+            encoding="utf-8")
+        ensure_user_owned(f.parent)
+        ensure_user_owned(f)
+        if start_now and not _tracker_procs():
+            subprocess.Popen(_tracker_command(), stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL, start_new_session=True)
+        return "Background history is ON: it starts at login and records locally."
+    try:
+        f.unlink()
+    except FileNotFoundError:
+        pass
+    for p in _tracker_procs():
+        try:
+            p.terminate()
+        except Exception:
+            pass
+    return "Background history is OFF: nothing is started at login."

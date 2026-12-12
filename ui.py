@@ -3817,6 +3817,7 @@ class SettingsPage(Page):
         self.sp_bat = QSpinBox(); self.sp_bat.setRange(5, 50); self.sp_bat.setSuffix(" %")
         self.chk_notif = QCheckBox("Enable desktop Smart Notify alerts (notify-send)")
         self.chk_inet = QCheckBox("Allow internet checks (DNS lookup of deb.debian.org + ping 1.1.1.1). OFF = SysInsight never contacts the internet")
+        self.chk_bg = QCheckBox("Record history in the background (starts at login). OFF by default: nothing runs at startup")
         self.lbl_overhead = QLabel("Measuring SysInsight self-overhead…")
         self.lbl_overhead.setObjectName("mono_muted")
 
@@ -3827,7 +3828,8 @@ class SettingsPage(Page):
         g.addWidget(QLabel("Low battery warning threshold:"), 4, 0); g.addWidget(self.sp_bat, 4, 1)
         g.addWidget(self.chk_notif, 5, 0, 1, 2)
         g.addWidget(self.chk_inet, 6, 0, 1, 2)
-        g.addWidget(QLabel("SysInsight App Resource Footprint:"), 7, 0); g.addWidget(self.lbl_overhead, 7, 1)
+        g.addWidget(self.chk_bg, 7, 0, 1, 2)
+        g.addWidget(QLabel("SysInsight App Resource Footprint:"), 8, 0); g.addWidget(self.lbl_overhead, 8, 1)
 
         btns = QHBoxLayout()
         btns.addWidget(self.button("Save Settings", self.save, primary=True))
@@ -3857,6 +3859,7 @@ class SettingsPage(Page):
             self.sp_bat.setValue(int(s.get("battery_low_pct", 20)))
             self.chk_notif.setChecked(bool(s.get("desktop_notifications", s.get("notifications_enabled", True))))
             self.chk_inet.setChecked(bool(s.get("allow_internet_checks", False)))
+            self.chk_bg.setChecked(T.background_logging_enabled())
         self.load(T.get_settings, apply, done)
 
     def save(self):
@@ -3870,7 +3873,12 @@ class SettingsPage(Page):
             "allow_internet_checks": self.chk_inet.isChecked(),
         }
         self.msg.setText("Saving settings…")
-        bg(lambda: T.save_settings(payload), lambda _: self.msg.setText("Settings saved to SQLite successfully."))
+        want_bg = self.chk_bg.isChecked()
+
+        def work():
+            T.save_settings(payload)
+            return T.set_background_logging(want_bg) if want_bg != T.background_logging_enabled() else ""
+        bg(work, lambda note: self.msg.setText(("Settings saved. " + (note or "")).strip()))
 
     def clear_cache(self):
         PH.clear_cache()
