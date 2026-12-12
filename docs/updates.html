@@ -18,7 +18,11 @@ sudo apt install sysinsight</pre>
 <p>The key is limited to this one repository (<code>signed-by</code>), so it cannot vouch for packages from anywhere else. Every update is signed; apt refuses anything that was altered. Packages install files as root, so only add repositories you trust.</p>
 <h2>Check the key yourself</h2>
 <p>Key fingerprint: <code id="fp">(published with the first signed release)</code>. Compare it with the one in the GitHub repository before you trust the key.</p>
-<h2>Remove</h2>
+<h2>Stop getting updates (this does NOT uninstall the app)</h2>
 <pre>sudo rm /etc/apt/sources.list.d/sysinsight.list /etc/apt/keyrings/sysinsight.gpg
 sudo apt update</pre>
+<h2>Uninstall the app</h2>
+<pre>sudo apt remove sysinsight          # removes the program, keeps your history
+sudo apt purge sysinsight           # same, and removes its configuration files
+rm -r ~/.local/share/sysinsight ~/.cache/sysinsight   # optional: deletes your history and benchmark cache</pre>
 </main></body></html>
